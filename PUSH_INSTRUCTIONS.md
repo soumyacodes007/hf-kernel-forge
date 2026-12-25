@@ -1,26 +1,18 @@
-# Push Instructions (Manual — User Approval Required)
+# Push Instructions — Hugging Face `kernel` Repo Type
 
-Nothing in this project has been pushed to Hugging Face Hub or GitHub.
-Review the benchmarks, tests, and kernel code first. When you are ready to publish:
+Both kernel packages are already published on GitHub (`soumyacodes007/hf-kernel-forge`) and on Hugging Face Hub (`rick00767/qwen35-gdn-triton`, `rick00767/gguf-cuda-triton`) as standard public Hub repos.
 
-## 1. Push Both Universal Kernels to the Hugging Face Hub
+`kernels>=0.19` resolves Hub kernels via Hugging Face's dedicated `repo_type="kernel"` (`hf.co/kernels/...`), which currently requires requesting access in your Hugging Face user/org settings (`403 Forbidden: Kernel repository creation is restricted`).
 
-Each kernel package under `kernels/` follows the Hugging Face `kernels` universal format (`build.toml` + `torch-ext/` + `build/torch-universal/` + `benchmarks/benchmark.py` + `tests/` + `README.md`).
-
-Replace `<YOUR_HF_USERNAME>` with your Hugging Face handle (e.g., `somewherelostt`):
+Once your account has `kernel` repository creation access enabled, mirror both packages to `hf.co/kernels/rick00767/...` with:
 
 ```bash
-# 1. Log in if not already authenticated
-hf auth whoami
-
-# 2. Create & upload `qwen35-gdn-triton` (Qwen3.5 GatedDeltaNet + RMSNormZeroCentered + RMSNormGated)
-hf repo create <YOUR_HF_USERNAME>/qwen35-gdn-triton --type model --exist-ok
-hf upload <YOUR_HF_USERNAME>/qwen35-gdn-triton kernels/qwen35-gdn-triton . \
+hf repo create rick00767/qwen35-gdn-triton --type kernel --exist-ok
+hf upload rick00767/qwen35-gdn-triton kernels/qwen35-gdn-triton . --repo-type kernel \
   --exclude "**/__pycache__/**" --exclude "**/.pytest_cache/**"
 
-# 3. Create & upload `gguf-cuda-triton` (CUDA Triton GgufKernel for Q4_K, Q5_K, Q6_K, Q8_0, Q4_0)
-hf repo create <YOUR_HF_USERNAME>/gguf-cuda-triton --type model --exist-ok
-hf upload <YOUR_HF_USERNAME>/gguf-cuda-triton kernels/gguf-cuda-triton . \
+hf repo create rick00767/gguf-cuda-triton --type kernel --exist-ok
+hf upload rick00767/gguf-cuda-triton kernels/gguf-cuda-triton . --repo-type kernel \
   --exclude "**/__pycache__/**" --exclude "**/.pytest_cache/**"
 ```
 

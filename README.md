@@ -2,7 +2,7 @@
 
 Built end-to-end on an **NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM, Ampere `sm_86`)** following the Hugging Face *"Holiday project for the kernel-curious"* workflow: **profile first with `torch.profiler`, identify the real slow ops, write fused universal Triton kernels, package for Hugging Face `kernels`, verify bit-exact parity, and push all the way to hardware roofline.**
 
-> **Hugging Face Hub Kernels:** Both packages under `kernels/` are Hub-compliant (`universal = true`) and ready to publish via `hf upload`. See [PUSH_INSTRUCTIONS.md](PUSH_INSTRUCTIONS.md).
+> **Published on Hugging Face Hub:** [rick00767/qwen35-gdn-triton](https://huggingface.co/rick00767/qwen35-gdn-triton) · [rick00767/gguf-cuda-triton](https://huggingface.co/rick00767/gguf-cuda-triton) *(Hub `universal = true` format; see [PUSH_INSTRUCTIONS.md](PUSH_INSTRUCTIONS.md) for `repo_type="kernel"` mirroring once kernel-repo access is enabled in HF account settings).*
 
 ---
 
