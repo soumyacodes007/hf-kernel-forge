@@ -1,0 +1,10 @@
+{
+  "id": "qwen35-gdn-triton",
+  "name": "qwen35-gdn-triton",
+  "version": 1,
+  "license": "Apache-2.0",
+  "python-depends": [],
+  "backend": {
+    "type": "cuda"
+  }
+}

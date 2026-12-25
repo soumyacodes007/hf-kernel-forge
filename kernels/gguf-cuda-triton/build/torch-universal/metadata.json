@@ -1,0 +1,10 @@
+{
+  "id": "gguf-cuda-triton",
+  "name": "gguf-cuda-triton",
+  "version": 1,
+  "license": "Apache-2.0",
+  "python-depends": [],
+  "backend": {
+    "type": "cuda"
+  }
+}

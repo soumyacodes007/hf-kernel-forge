@@ -1,0 +1,44 @@
+[
+  {
+    "op": "RMSNormZeroCentered (T=1, D=1024)",
+    "pytorch_us": 270.5,
+    "triton_us": 65.7,
+    "speedup_x": 4.12
+  },
+  {
+    "op": "RMSNormZeroCentered (T=256, D=1024)",
+    "pytorch_us": 456.5,
+    "triton_us": 159.8,
+    "speedup_x": 2.86
+  },
+  {
+    "op": "RMSNormGated (T=1, 16x128)",
+    "pytorch_us": 625.9,
+    "triton_us": 122.2,
+    "speedup_x": 5.12
+  },
+  {
+    "op": "CausalConv1D+SiLU Decode (C=6144, W=4)",
+    "pytorch_us": 357.2,
+    "triton_us": 110.7,
+    "speedup_x": 3.23
+  },
+  {
+    "op": "CausalConv1D+SiLU Prefill (T=256, C=6144)",
+    "pytorch_us": 301.2,
+    "triton_us": 97.5,
+    "speedup_x": 3.09
+  },
+  {
+    "op": "GatedDeltaRule Decode (T=1, 16x128x128)",
+    "pytorch_us": 1426.9,
+    "triton_us": 197.0,
+    "speedup_x": 7.24
+  },
+  {
+    "op": "GatedDeltaRule Prefill (T=256, 16x128x128)",
+    "pytorch_us": 8580.7,
+    "triton_us": 6122.3,
+    "speedup_x": 1.4
+  }
+]

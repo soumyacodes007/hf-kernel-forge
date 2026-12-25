@@ -1,0 +1,177 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "sm": "sm_86",
+  "torch": "2.16.0+cu132",
+  "num_kernelized_layers": 97,
+  "baseline": {
+    "prefill_256_ms": 286.0,
+    "prefill_256_tps": 895.1,
+    "prefill_512_ms": 372.18,
+    "prefill_512_tps": 1375.7,
+    "decode_64_tps": 6.72,
+    "decode_64_ms_per_tok": 148.72,
+    "peak_vram_mb": 1794.3,
+    "profiler": {
+      "steps": 16,
+      "total_cuda_launches": 30512,
+      "launches_per_token": 1907.0,
+      "self_cpu_ms": 2576.88,
+      "self_cuda_ms": 1832.89,
+      "top_cuda_ops": [
+        {
+          "op": "aten::mm",
+          "cuda_ms": 558.88,
+          "calls": 2992
+        },
+        {
+          "op": "void gemv2T_kernel_val<int, int, __half, __half, __half, float, 128, 16, 4, 4, false, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>, float, float)",
+          "cuda_ms": 422.94,
+          "calls": 1456
+        },
+        {
+          "op": "aten::mul",
+          "cuda_ms": 91.27,
+          "calls": 6608
+        },
+        {
+          "op": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+          "cuda_ms": 76.8,
+          "calls": 960
+        },
+        {
+          "op": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "cuda_ms": 63.95,
+          "calls": 3488
+        },
+        {
+          "op": "conv1D_NCHW_general",
+          "cuda_ms": 63.03,
+          "calls": 288
+        },
+        {
+          "op": "aten::cudnn_convolution",
+          "cuda_ms": 63.03,
+          "calls": 288
+        },
+        {
+          "op": "aten::copy_",
+          "cuda_ms": 50.9,
+          "calls": 7168
+        },
+        {
+          "op": "void gemv2T_kernel_val<int, int, __half, __half, __half, float, 128, 16, 2, 4, false, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>, float, float)",
+          "cuda_ms": 43.95,
+          "calls": 384
+        },
+        {
+          "op": "aten::add",
+          "cuda_ms": 36.17,
+          "calls": 4368
+        },
+        {
+          "op": "aten::sum",
+          "cuda_ms": 26.12,
+          "calls": 1152
+        },
+        {
+          "op": "void at::native::vectorized_elementwise_kernel<4, at::native::converting_copy_kernel_cuda<c10::Half, float>(at::TensorIteratorBase&)::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::converting_copy_kernel_cuda<c10::Half, float>(at::TensorIteratorBase&)::{lambda(c10::Half)#1}, std::array<char*, 2ul>)",
+          "cuda_ms": 24.69,
+          "calls": 4160
+        }
+      ]
+    }
+  },
+  "optimized": {
+    "prefill_256_ms": 152.59,
+    "prefill_256_tps": 1677.7,
+    "prefill_512_ms": 282.81,
+    "prefill_512_tps": 1810.4,
+    "decode_64_tps": 13.99,
+    "decode_64_ms_per_tok": 71.49,
+    "peak_vram_mb": 2225.4,
+    "profiler": {
+      "steps": 16,
+      "total_cuda_launches": 5872,
+      "launches_per_token": 367.0,
+      "self_cpu_ms": 796.3,
+      "self_cuda_ms": 619.38,
+      "top_cuda_ops": [
+        {
+          "op": "aten::mm",
+          "cuda_ms": 281.17,
+          "calls": 2128
+        },
+        {
+          "op": "void gemv2T_kernel_val<int, int, __half, __half, __half, float, 128, 16, 4, 4, false, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>, float, float)",
+          "cuda_ms": 217.98,
+          "calls": 1168
+        },
+        {
+          "op": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+          "cuda_ms": 32.21,
+          "calls": 384
+        },
+        {
+          "op": "void gemv2T_kernel_val<int, int, __half, __half, __half, float, 128, 16, 2, 4, false, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>, float, float)",
+          "cuda_ms": 23.04,
+          "calls": 384
+        },
+        {
+          "op": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8>(cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8::Params)",
+          "cuda_ms": 7.94,
+          "calls": 192
+        },
+        {
+          "op": "_fused_gdn_decode_rmsnorm_kernel",
+          "cuda_ms": 7.5,
+          "calls": 288
+        },
+        {
+          "op": "aten::mul",
+          "cuda_ms": 4.25,
+          "calls": 912
+        },
+        {
+          "op": "aten::cat",
+          "cuda_ms": 3.81,
+          "calls": 608
+        },
+        {
+          "op": "_rmsnorm_zero_centered_kernel",
+          "cuda_ms": 3.65,
+          "calls": 976
+        },
+        {
+          "op": "aten::add",
+          "cuda_ms": 3.54,
+          "calls": 976
+        },
+        {
+          "op": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+          "cuda_ms": 3.48,
+          "calls": 960
+        },
+        {
+          "op": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<256, 64, 64, 4, false, false, cutlass::half_t, Flash_kernel_traits<256, 64, 64, 4, cutlass::half_t> >, false, false, false, false, false, true, false, false>(pytorch_flash::Flash_fwd_params)",
+          "cuda_ms": 2.93,
+          "calls": 96
+        }
+      ]
+    }
+  },
+  "speedups": {
+    "prefill_256_x": 1.87,
+    "prefill_512_x": 1.32,
+    "decode_64_x": 2.08,
+    "launch_reduction_x": 5.2
+  },
+  "accuracy": {
+    "prefill_256_max_abs_logit": 0.03125,
+    "prefill_256_mean_abs_logit": 0.00457,
+    "prefill_256_top1_match": true,
+    "decode_64_exact_match": true,
+    "decode_64_matching_prefix": 79,
+    "total_tokens_compared": 79
+  }
+}

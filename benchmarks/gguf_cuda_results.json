@@ -1,0 +1,111 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch": "2.16.0+cu132",
+  "op_level": [
+    {
+      "quant": "Q4_K",
+      "ggml_type": 12,
+      "packed_mb": 4.72,
+      "fp16_mb": 16.78,
+      "pytorch_fallback_gemv_ms": 2.22,
+      "triton_fused_gemv_ms": 0.081,
+      "gemv_speedup_x": 27.54,
+      "triton_effective_gb_s": 58.5,
+      "pytorch_dequant_ms": 2.333,
+      "triton_dequant_ms": 0.198,
+      "dequant_speedup_x": 11.8,
+      "max_abs_err": 0.00073
+    },
+    {
+      "quant": "Q5_K",
+      "ggml_type": 13,
+      "packed_mb": 5.77,
+      "fp16_mb": 16.78,
+      "pytorch_fallback_gemv_ms": 3.451,
+      "triton_fused_gemv_ms": 0.097,
+      "gemv_speedup_x": 35.65,
+      "triton_effective_gb_s": 59.6,
+      "pytorch_dequant_ms": 2.506,
+      "triton_dequant_ms": 0.209,
+      "dequant_speedup_x": 12.0,
+      "max_abs_err": 0.00195
+    },
+    {
+      "quant": "Q6_K",
+      "ggml_type": 14,
+      "packed_mb": 6.88,
+      "fp16_mb": 16.78,
+      "pytorch_fallback_gemv_ms": 2.515,
+      "triton_fused_gemv_ms": 0.114,
+      "gemv_speedup_x": 22.06,
+      "triton_effective_gb_s": 60.4,
+      "pytorch_dequant_ms": 2.342,
+      "triton_dequant_ms": 0.197,
+      "dequant_speedup_x": 11.86,
+      "max_abs_err": 0.00269
+    },
+    {
+      "quant": "Q8_0",
+      "ggml_type": 8,
+      "packed_mb": 8.91,
+      "fp16_mb": 16.78,
+      "pytorch_fallback_gemv_ms": 0.396,
+      "triton_fused_gemv_ms": 0.148,
+      "gemv_speedup_x": 2.68,
+      "triton_effective_gb_s": 60.3,
+      "pytorch_dequant_ms": 0.287,
+      "triton_dequant_ms": 0.219,
+      "dequant_speedup_x": 1.31,
+      "max_abs_err": 0.00012
+    },
+    {
+      "quant": "Q4_0",
+      "ggml_type": 2,
+      "packed_mb": 4.72,
+      "fp16_mb": 16.78,
+      "pytorch_fallback_gemv_ms": 1.278,
+      "triton_fused_gemv_ms": 0.109,
+      "gemv_speedup_x": 11.7,
+      "triton_effective_gb_s": 43.2,
+      "pytorch_dequant_ms": 1.116,
+      "triton_dequant_ms": 0.151,
+      "dequant_speedup_x": 7.38,
+      "max_abs_err": 1e-05
+    }
+  ],
+  "models": [
+    {
+      "repo_id": "unsloth/Qwen3.5-2B-GGUF",
+      "gguf_file": "Qwen3.5-2B-Q4_K_M.gguf",
+      "vanilla_cuda": {
+        "status": "ok",
+        "load_s": 6.72,
+        "vram_mb": 3769.4,
+        "peak_vram_mb": 4530.6,
+        "decode_tps": 3.98,
+        "decode_ms_per_tok": 251.2
+      },
+      "gguf_cuda_triton": {
+        "status": "ok",
+        "load_s": 1.64,
+        "vram_mb": 1272.4,
+        "peak_vram_mb": 1840.2,
+        "num_gguf_linear": 187,
+        "num_gguf_embedding": 1,
+        "decode_tps": 6.17,
+        "decode_ms_per_tok": 162.13,
+        "sample_output": "\n\n<think>\n\n</think>\n\nGPU memory bandwidth is the rate at which data is transferred between the GPU's memory and its processing cores, measured in gigabytes per second (GB/s). This metric is critical f"
+      },
+      "gguf_plus_gdn_triton": {
+        "status": "ok",
+        "num_kernelized_layers": 97,
+        "peak_vram_mb": 1840.2,
+        "decode_tps": 11.91,
+        "decode_ms_per_tok": 83.95,
+        "speedup_over_gguf_only_x": 1.93,
+        "exact_token_match_with_gguf_only": true,
+        "sample_output": "\n\n<think>\n\n</think>\n\nGPU memory bandwidth is the rate at which data is transferred between the GPU's memory and its processing cores, measured in gigabytes per second (GB/s). This metric is critical f"
+      }
+    }
+  ]
+}

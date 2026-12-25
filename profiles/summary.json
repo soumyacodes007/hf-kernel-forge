@@ -1,0 +1,295 @@
+[
+  {
+    "slug": "qwen3_5_0_8b",
+    "repo": "Qwen/Qwen3.5-0.8B",
+    "gguf_file": null,
+    "model_type": "qwen3_5_text",
+    "params": 752393024,
+    "load_s": 1708.87,
+    "vram_load_mb": 1459.1,
+    "vram_peak_mb": 1612.1,
+    "prefill_len": 256,
+    "prefill_ms": 259.15,
+    "prefill_tok_s": 987.8,
+    "decode_steps": 48,
+    "decode_ms_per_tok": 115.04,
+    "decode_tok_s": 8.69,
+    "prof_decode_total_device_ms": 994.26,
+    "prof_decode_total_cpu_ms": 2419.58,
+    "prof_prefill_total_device_ms": 566.926,
+    "decode_top_device_ops": [
+      {
+        "op": "aten::mm",
+        "calls": 2992,
+        "self_ms": 294.133,
+        "pct": 29.58,
+        "cpu_ms": 176.975
+      },
+      {
+        "op": "void gemv2T_kernel_val<int, int, __half, __half, __half, float, 128, 16, 4, 4, false, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>, float, float)",
+        "calls": 1456,
+        "self_ms": 222.218,
+        "pct": 22.35,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "aten::mul",
+        "calls": 6608,
+        "self_ms": 51.31,
+        "pct": 5.16,
+        "cpu_ms": 146.431
+      },
+      {
+        "op": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+        "calls": 960,
+        "self_ms": 41.077,
+        "pct": 4.13,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+        "calls": 3488,
+        "self_ms": 36.184,
+        "pct": 3.64,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "aten::cudnn_convolution",
+        "calls": 288,
+        "self_ms": 35.802,
+        "pct": 3.6,
+        "cpu_ms": 36.423
+      },
+      {
+        "op": "conv1D_NCHW_general",
+        "calls": 288,
+        "self_ms": 35.802,
+        "pct": 3.6,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "aten::copy_",
+        "calls": 7168,
+        "self_ms": 29.34,
+        "pct": 2.95,
+        "cpu_ms": 91.235
+      },
+      {
+        "op": "void gemv2T_kernel_val<int, int, __half, __half, __half, float, 128, 16, 2, 4, false, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>, float, float)",
+        "calls": 384,
+        "self_ms": 22.869,
+        "pct": 2.3,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "aten::add",
+        "calls": 4368,
+        "self_ms": 20.827,
+        "pct": 2.09,
+        "cpu_ms": 101.671
+      },
+      {
+        "op": "aten::sum",
+        "calls": 1152,
+        "self_ms": 14.652,
+        "pct": 1.47,
+        "cpu_ms": 38.078
+      },
+      {
+        "op": "void at::native::vectorized_elementwise_kernel<4, at::native::converting_copy_kernel_cuda<c10::Half, float>(at::TensorIteratorBase&)::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::converting_copy_kernel_cuda<c10::Half, float>(at::TensorIteratorBase&)::{lambda(c10::Half)#1}, std::array<char*, 2ul>)",
+        "calls": 4160,
+        "self_ms": 13.887,
+        "pct": 1.4,
+        "cpu_ms": 0.0
+      }
+    ],
+    "decode_top_cpu_ops": [
+      {
+        "op": "cudaLaunchKernel",
+        "calls": 30608,
+        "self_ms": 1006.232,
+        "pct": 41.59,
+        "cpu_ms": 1006.232
+      },
+      {
+        "op": "aten::mm",
+        "calls": 2992,
+        "self_ms": 176.975,
+        "pct": 7.31,
+        "cpu_ms": 176.975
+      },
+      {
+        "op": "aten::mul",
+        "calls": 6608,
+        "self_ms": 146.431,
+        "pct": 6.05,
+        "cpu_ms": 146.431
+      },
+      {
+        "op": "aten::add",
+        "calls": 4368,
+        "self_ms": 101.671,
+        "pct": 4.2,
+        "cpu_ms": 101.671
+      },
+      {
+        "op": "aten::copy_",
+        "calls": 7168,
+        "self_ms": 91.235,
+        "pct": 3.77,
+        "cpu_ms": 91.235
+      },
+      {
+        "op": "aten::_to_copy",
+        "calls": 6144,
+        "self_ms": 77.736,
+        "pct": 3.21,
+        "cpu_ms": 77.736
+      },
+      {
+        "op": "aten::empty_strided",
+        "calls": 5376,
+        "self_ms": 62.343,
+        "pct": 2.58,
+        "cpu_ms": 62.343
+      },
+      {
+        "op": "aten::pow",
+        "calls": 1264,
+        "self_ms": 46.76,
+        "pct": 1.93,
+        "cpu_ms": 46.76
+      },
+      {
+        "op": "aten::matmul",
+        "calls": 2992,
+        "self_ms": 45.101,
+        "pct": 1.86,
+        "cpu_ms": 45.101
+      },
+      {
+        "op": "aten::transpose",
+        "calls": 6352,
+        "self_ms": 40.199,
+        "pct": 1.66,
+        "cpu_ms": 40.199
+      },
+      {
+        "op": "aten::mean",
+        "calls": 1264,
+        "self_ms": 39.758,
+        "pct": 1.64,
+        "cpu_ms": 39.758
+      },
+      {
+        "op": "aten::sum",
+        "calls": 1152,
+        "self_ms": 38.078,
+        "pct": 1.57,
+        "cpu_ms": 38.078
+      }
+    ],
+    "prefill_top_device_ops": [
+      {
+        "op": "aten::mm",
+        "calls": 187,
+        "self_ms": 99.482,
+        "pct": 17.55,
+        "cpu_ms": 15.267
+      },
+      {
+        "op": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8>(cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8::Params)",
+        "calls": 120,
+        "self_ms": 66.462,
+        "pct": 11.72,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "aten::mul",
+        "calls": 539,
+        "self_ms": 41.583,
+        "pct": 7.33,
+        "cpu_ms": 13.606
+      },
+      {
+        "op": "aten::copy_",
+        "calls": 738,
+        "self_ms": 36.988,
+        "pct": 6.52,
+        "cpu_ms": 12.374
+      },
+      {
+        "op": "aten::bmm",
+        "calls": 324,
+        "self_ms": 34.354,
+        "pct": 6.06,
+        "cpu_ms": 47.766
+      },
+      {
+        "op": "ampere_fp16_s16816gemm_fp16_256x128_ldg8_f2f_stages_32x3_tn",
+        "calls": 19,
+        "self_ms": 30.765,
+        "pct": 5.43,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "aten::linalg_solve_triangular",
+        "calls": 36,
+        "self_ms": 27.016,
+        "pct": 4.77,
+        "cpu_ms": 2.511
+      },
+      {
+        "op": "void batch_trsm_left_kernel<float, 64, 4, 3, false, true, true>(cublasTrsmBatchParams2<float>, float, float const*, int)",
+        "calls": 36,
+        "self_ms": 27.016,
+        "pct": 4.77,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+        "calls": 357,
+        "self_ms": 25.252,
+        "pct": 4.45,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "ampere_sgemm_128x128_tn",
+        "calls": 108,
+        "self_ms": 16.164,
+        "pct": 2.85,
+        "cpu_ms": 0.0
+      },
+      {
+        "op": "aten::add",
+        "calls": 399,
+        "self_ms": 8.713,
+        "pct": 1.54,
+        "cpu_ms": 12.149
+      },
+      {
+        "op": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})",
+        "calls": 148,
+        "self_ms": 8.664,
+        "pct": 1.53,
+        "cpu_ms": 0.0
+      }
+    ],
+    "module_classes": {
+      "Linear": 187,
+      "Qwen3_5RMSNorm": 61,
+      "Qwen3_5DecoderLayer": 24,
+      "Qwen3_5MLP": 24,
+      "SiLUActivation": 24,
+      "Qwen3_5GatedDeltaNet": 18,
+      "Conv1d": 18,
+      "Qwen3_5RMSNormGated": 18,
+      "Qwen3_5Attention": 6,
+      "Qwen3_5ForCausalLM": 1,
+      "Qwen3_5TextModel": 1,
+      "Embedding": 1,
+      "ModuleList": 1,
+      "Qwen3_5TextRotaryEmbedding": 1
+    }
+  }
+]

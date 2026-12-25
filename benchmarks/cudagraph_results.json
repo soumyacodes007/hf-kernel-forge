@@ -1,0 +1,26 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch": "2.16.0+cu132",
+  "qwen35_0_8b_fp16": {
+    "eager_triton_tps": 17.05,
+    "cudagraph_sync_tps": 85.94,
+    "cudagraph_sync_ms_per_tok": 11.64,
+    "cudagraph_async_tps": 106.95,
+    "cudagraph_async_ms_per_tok": 9.35,
+    "exact_64tok_match": true
+  },
+  "qwen35_2b_q4km_double_stack": {
+    "loaded_vram_mb": 1272.4,
+    "peak_vram_mb": 1880.0,
+    "eager_double_stack_tps": 10.64,
+    "cudagraph_sync_tps": 54.55,
+    "cudagraph_sync_ms_per_tok": 18.33,
+    "cudagraph_async_tps": 57.63,
+    "cudagraph_async_ms_per_tok": 17.35,
+    "exact_64tok_match": true
+  },
+  "qwen35_2b_default_dtype_vanilla_cuda": {
+    "status": "loaded",
+    "vram_mb": 7527.3
+  }
+}
